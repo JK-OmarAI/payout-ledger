@@ -6,11 +6,10 @@ Based on `b1139c9ef4030a3c7051771edaf4ccbb58ca2f7f`. These diagrams summarize se
 
 | Diagram | PNG | Editable SVG |
 | --- | --- | --- |
-| Workflow Light | [Open](workflow-light.png) | [Edit](workflow-light.svg) |
-| Workflow Dark | [Open](workflow-dark.png) | [Edit](workflow-dark.svg) |
+| BLACKWALL workflow | [Open](workflow-dark.png) | [Edit](workflow-dark.svg) |
 | Linkedin | [Open](linkedin.png) | [Edit](linkedin.svg) |
 
-[Shared diagram data](diagram.json) defines the labels, order, branches and source keys for both themes. The SVGs retain text. The PNGs preserve the intended typography.
+[Shared diagram data](diagram.json) defines the labels, order, branches and source keys for the BLACKWALL workflow. The SVGs retain text. The PNGs preserve the intended typography.
 
 ## Reading the arrows
 

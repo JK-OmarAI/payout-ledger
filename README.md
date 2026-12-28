@@ -19,12 +19,9 @@ Trace store activity to bank deposits without sending a transaction anywhere. Th
 
 Check linked deposits for variance and timing. A suggestion needs one eligible deposit and one claimant.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/visual-architecture/workflow-dark.png">
-  <img src="docs/visual-architecture/workflow-light.png" alt="Payout Ledger · Import CSVs → Net payouts → Link deposits → Review rows" width="100%">
-</picture>
+<img src="docs/visual-architecture/workflow-dark.png" alt="Payout Ledger · Import CSVs → Net payouts → Link deposits → Review rows" width="100%">
 
-[Light SVG](docs/visual-architecture/workflow-light.svg) · [Dark SVG](docs/visual-architecture/workflow-dark.svg) · [Source references](docs/visual-architecture/SOURCES.md) · [Editable data](docs/visual-architecture/diagram.json)
+[BLACKWALL SVG](docs/visual-architecture/workflow-dark.svg) · [Source references](docs/visual-architecture/SOURCES.md) · [Editable data](docs/visual-architecture/diagram.json)
 
 <!-- /BW-VA1 -->
 
