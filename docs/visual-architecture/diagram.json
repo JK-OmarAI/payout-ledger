@@ -1,0 +1,191 @@
+{
+  "title": "Payout Ledger",
+  "context": "OFFLINE  /  CSV REVIEW",
+  "summary": "Check linked deposits for variance and timing. A suggestion needs one eligible deposit and one claimant.",
+  "references": {
+    "1": {
+      "title": "File input",
+      "spans": [
+        {
+          "file": "app.js",
+          "start": 40,
+          "end": 47
+        },
+        {
+          "file": "app.js",
+          "start": 113,
+          "end": 128
+        },
+        {
+          "file": "engine.js",
+          "start": 4,
+          "end": 23
+        }
+      ]
+    },
+    "2": {
+      "title": "Payout grouping",
+      "spans": [
+        {
+          "file": "engine.js",
+          "start": 24,
+          "end": 47
+        }
+      ]
+    },
+    "3": {
+      "title": "Matching",
+      "spans": [
+        {
+          "file": "engine.js",
+          "start": 48,
+          "end": 77
+        }
+      ]
+    },
+    "4": {
+      "title": "Review and export",
+      "spans": [
+        {
+          "file": "detail.js",
+          "start": 1,
+          "end": 41
+        },
+        {
+          "file": "engine.js",
+          "start": 79,
+          "end": 90
+        },
+        {
+          "file": "app.js",
+          "start": 113,
+          "end": 130
+        }
+      ]
+    }
+  },
+  "flow": [
+    {
+      "icon": "grid",
+      "label": "Import CSVs",
+      "detail": "Activity and bank",
+      "sources": [
+        "1"
+      ]
+    },
+    {
+      "icon": "calc",
+      "label": "Net payouts",
+      "detail": "Deduct fees and losses",
+      "sources": [
+        "2"
+      ]
+    },
+    {
+      "icon": "search",
+      "label": "Link deposits",
+      "detail": "Reference + currency",
+      "sources": [
+        "2",
+        "3"
+      ]
+    },
+    {
+      "icon": "review",
+      "label": "Review rows",
+      "detail": "Export CSV or log",
+      "sources": [
+        "4"
+      ]
+    }
+  ],
+  "branches": [
+    {
+      "parent": 0,
+      "condition": "Invalid input",
+      "icon": "stop",
+      "label": "Show error",
+      "detail": "Keep prior results",
+      "sources": [
+        "1"
+      ]
+    },
+    {
+      "parent": 1,
+      "condition": "Inconsistent batch",
+      "icon": "stop",
+      "label": "Reject group",
+      "detail": "Date or currency",
+      "sources": [
+        "2",
+        "3"
+      ]
+    },
+    {
+      "parent": 2,
+      "condition": "No direct link",
+      "icon": "clock",
+      "label": "Amount + window",
+      "detail": "Suggest or flag",
+      "sources": [
+        "3"
+      ]
+    },
+    {
+      "parent": 3,
+      "condition": "Unused bank row",
+      "icon": "alert",
+      "label": "Unassigned",
+      "detail": "Keep for review",
+      "sources": [
+        "3"
+      ]
+    }
+  ],
+  "routes": [],
+  "architecture": [],
+  "social": {
+    "icon": "calc",
+    "title": [
+      "Where did the",
+      "payout go?"
+    ],
+    "items": [
+      {
+        "icon": "grid",
+        "label": "Load two CSV files",
+        "detail": "Compare store activity with deposits.",
+        "sources": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      {
+        "icon": "calc",
+        "label": "Calculate the net",
+        "detail": "Account for fees, disputes and refunds.",
+        "sources": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      {
+        "icon": "review",
+        "label": "Inspect the difference",
+        "detail": "Review exceptions and export the trail.",
+        "sources": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      }
+    ]
+  },
+  "revision": "b1139c9ef4030a3c7051771edaf4ccbb58ca2f7f",
+  "visibility": "Public"
+}

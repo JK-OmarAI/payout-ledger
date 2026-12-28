@@ -14,6 +14,20 @@ Trace store activity to bank deposits without sending a transaction anywhere. Th
 4. Search for **PO-8104**. Two payouts compete for the same $291 deposit. Both stay ambiguous and the bank row remains unassigned.
 5. Export the reconciliation and the JSON audit log before resetting the session.
 
+<!-- BW-VA1 -->
+## Workflow map
+
+Check linked deposits for variance and timing. A suggestion needs one eligible deposit and one claimant.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/visual-architecture/workflow-dark.png">
+  <img src="docs/visual-architecture/workflow-light.png" alt="Payout Ledger · Import CSVs → Net payouts → Link deposits → Review rows" width="100%">
+</picture>
+
+[Light SVG](docs/visual-architecture/workflow-light.svg) · [Dark SVG](docs/visual-architecture/workflow-dark.svg) · [Source references](docs/visual-architecture/SOURCES.md) · [Editable data](docs/visual-architecture/diagram.json)
+
+<!-- /BW-VA1 -->
+
 ## Decision rules
 
 The model works in integer cents. For each payout it subtracts refunds, disputes and all fees from charges. It groups bank entries by currency and exact payout reference. Split deposits count together. A variance takes priority over a date warning. A matching total outside the window is marked Timing.
